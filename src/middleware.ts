@@ -71,6 +71,7 @@ export async function middleware(request: NextRequest) {
   const token = await getToken({
     req: request,
     secret: readEnvVar("NEXTAUTH_SECRET"),
+    secureCookie: readEnvVar("NEXTAUTH_URL")?.startsWith("https://") ?? false,
   });
 
   if (!token) {

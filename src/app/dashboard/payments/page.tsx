@@ -27,6 +27,8 @@ import {
   DashboardQuickEntryPanel,
 } from "@/components/dashboard/dashboard-quick-entry";
 
+const logger = createLogger("payments-page");
+
 interface Payment {
   id: string;
   amount: string;
@@ -209,13 +211,19 @@ export default function PaymentsPage() {
   params.append("includeStats", "false");
   const paymentsUrl = `/api/payments?${params}`;
 
-  const { data, isLoading, error, mutate: fetchPayments } = useSWR(paymentsUrl, swrFetcher, {
-    revalidateOnMount: true,
-  });
+  const { data, isLoading, error, mutate: fetchPayments } = useSWR<
+  { payments: Payment[] } | Payment[]
+>(paymentsUrl, swrFetcher, {
+  revalidateOnMount: true,
+});
 
   useEffect(() => {
     if (data) {
-      const paymentsArray = Array.isArray(data.payments) ? data.payments : Array.isArray(data) ? data : [];
+      const paymentsArray = Array.isArray(data)
+  ? data
+  : Array.isArray(data.payments)
+    ? data.payments
+    : [];
       setPayments(paymentsArray);
     }
   }, [data]);
@@ -409,7 +417,7 @@ export default function PaymentsPage() {
           )}
           <Button
             type="button"
-            onClick={fetchPayments}
+            onClick={() => void fetchPayments()}
             disabled={isLoading}
             className="inline-flex items-center gap-1.5 bg-blue-600 text-white px-3 py-2 rounded-lg hover:bg-blue-700 transition-all disabled:opacity-50 text-sm font-medium"
           >
