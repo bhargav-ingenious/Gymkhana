@@ -1,3 +1,4 @@
+import { APP_NAME } from "@/lib/site-config";
 import { NextRequest, NextResponse } from "next/server";
 import { auth } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
@@ -29,7 +30,7 @@ function formatBillMessage(
   }
 ): string {
   if (type === "admission") {
-    return `🎉 *Welcome to Gymkhana Fitness 360™, Bansberia!* 🎉
+    return `🎉 *Welcome to ${APP_NAME}!* 🎉
 
 👤 *Member Details*
 ━━━━━━━━━━━━━━━━━━
@@ -44,7 +45,7 @@ function formatBillMessage(
 
 📞 *Contact Us*
 Phone: 9831947879
-Team Gymkhana Fitness 360™
+Team ${APP_NAME}
 
 _Let's achieve your fitness goals together!_ 🏋️‍♂️`;
   }
@@ -65,7 +66,7 @@ _Let's achieve your fitness goals together!_ 🏋️‍♂️`;
 
 📞 *Contact Us*
 Phone: 9831947879
-Team Gymkhana Fitness 360™
+Team ${APP_NAME}
 
 _Keep pushing towards your goals!_ 💪`;
 }
@@ -191,7 +192,7 @@ export async function sendPaymentBillHandler(
           memberName: payment.Member.name,
           amount: Number(payment.amount),
           paymentDate: validFrom,
-          gymName: gym?.name ?? "Fitness360",
+          gymName: gym?.name ?? APP_NAME,
         }).catch(() => {});
       }
 

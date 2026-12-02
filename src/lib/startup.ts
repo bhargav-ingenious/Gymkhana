@@ -1,3 +1,4 @@
+import { APP_NAME } from "@/lib/site-config";
 /**
  * Application Startup Script
  * Runs error monitor and health checks on server start
@@ -9,7 +10,7 @@ import { createLogger } from "@/lib/logger";
 const logger = createLogger("lib-startup.ts");
 
 export async function initializeApp() {
-  logger.info("\n🚀 Initializing Fitness360...\n");
+  logger.info(`\n🚀 Initializing ${APP_NAME}...\n`);
 
   // Start error monitor
   const monitor = ErrorMonitor.getInstance();

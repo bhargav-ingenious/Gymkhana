@@ -1,3 +1,4 @@
+import { APP_NAME } from "@/lib/site-config";
 import { prisma } from "@/lib/prisma";
 import type { ReminderLogStatus } from "@prisma/client";
 import type { IReminderLogQueries } from "../interfaces";
@@ -26,7 +27,7 @@ function eventToLogRow(
       status: "ACTIVE",
       Membership: [],
     },
-    SentBy: { name: "Fitness360" },
+    SentBy: { name: APP_NAME },
   };
 }
 

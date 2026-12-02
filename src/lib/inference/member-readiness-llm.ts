@@ -1,3 +1,4 @@
+import { APP_NAME } from "@/lib/site-config";
 import { generateObject } from "ai";
 import { z } from "zod";
 import type { GymReadinessCalibration } from "@/domains/revenue-opportunities/calibration";
@@ -36,7 +37,7 @@ export type LlmReadinessAssessment = z.infer<typeof assessmentSchema> & {
   error?: string;
 };
 
-const SYSTEM = `You are Fitness360's recovery readiness engine for Indian gym operators.
+const SYSTEM = `You are ${APP_NAME}'s recovery readiness engine for Indian gym operators.
 You receive factual member signals and a rules baseline. Output structured assessment only.
 Rules:
 - Never invent payments, visits, or messages not in the payload.

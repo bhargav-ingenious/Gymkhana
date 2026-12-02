@@ -1,3 +1,4 @@
+import { APP_NAME } from "@/lib/site-config";
 import { NextRequest, NextResponse } from "next/server";
 import { z } from "zod";
 import { getGymContext, GymContextError } from "@/domains/tenancy";
@@ -62,7 +63,7 @@ export async function communicationEventsHistoryHandler(
           status: "ACTIVE",
           Membership: [] as { endDate: Date }[],
         },
-        SentBy: { name: "Fitness360" },
+        SentBy: { name: APP_NAME },
       }));
 
     return NextResponse.json({ logs });

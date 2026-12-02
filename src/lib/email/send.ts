@@ -1,3 +1,4 @@
+import { APP_NAME } from "@/lib/site-config";
 export interface SendEmailInput {
   to?: string;
   subject: string;
@@ -10,7 +11,7 @@ export async function sendTransactionalEmail(input: SendEmailInput): Promise<voi
   if (!input.to) return;
 
   const apiKey = process.env.RESEND_API_KEY;
-  const from = process.env.EMAIL_FROM || "Fitness360 <noreply@fitness360.app>";
+  const from = process.env.EMAIL_FROM || `${APP_NAME} <noreply@fitness360.app>`;
 
   if (!apiKey) {
     if (process.env.NODE_ENV === "development") {

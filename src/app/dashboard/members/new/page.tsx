@@ -1,5 +1,8 @@
 "use client";
 
+import { APP_NAME } from "@/lib/site-config";
+
+
 import { useState, useEffect, Suspense } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import { ArrowLeft } from "lucide-react";
@@ -520,7 +523,7 @@ function NewMemberForm() {
                     }
                     className="w-4 h-4 rounded border-input text-blue-600 focus:ring-blue-500"
                   />
-                  <span className="text-sm text-foreground font-medium">Student / Fitness360 Plan (2 people)</span>
+                  <span className="text-sm text-foreground font-medium">Student / {APP_NAME} Plan (2 people)</span>
                 </label>
               </div>
             </div>

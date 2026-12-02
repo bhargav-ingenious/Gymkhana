@@ -1,3 +1,4 @@
+import { APP_NAME } from "@/lib/site-config";
 import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 import { z } from "zod";
 import {
@@ -41,7 +42,7 @@ export function createFitness360McpServer(ctx: Fitness360McpContext): McpServer 
     mcp.registerTool(
       name,
       {
-        description: `Fitness360 agent tool: ${name}`,
+        description: `${APP_NAME} agent tool: ${name}`,
         inputSchema: z.record(z.string(), z.unknown()).optional(),
       },
       async (args) => {

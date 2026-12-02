@@ -1,3 +1,4 @@
+import { APP_NAME } from "@/lib/site-config";
 /** User-facing copy for WhatsApp — official Business API only (no unofficial client tooling). */
 
 export const WHATSAPP_BUSINESS_LABEL = "WhatsApp Business";
@@ -18,4 +19,4 @@ export const WHATSAPP_MARKETING_LINE =
   "Member reminders via WhatsApp Business API";
 
 export const WHATSAPP_TESTIMONIAL_LINE =
-  "Fitness360 reduced our payment delays by 40% with timely WhatsApp Business reminders. Best investment for our gym!";
+  `Keep member communication and payment reminders together with ${APP_NAME}.`;

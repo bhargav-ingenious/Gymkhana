@@ -1,3 +1,4 @@
+import { APP_NAME } from "@/lib/site-config";
 import { prisma } from "@/lib/prisma";
 
 const AMAZON_HOST_PATTERN = /^https?:\/\/(www\.)?amazon\.(in|com)\//i;
@@ -29,7 +30,7 @@ export async function getProductMarketplaceReference(
     referenceNote: product.amazonReferenceNote,
     updatedAt: product.amazonReferenceUpdatedAt?.toISOString() ?? null,
     disclaimer:
-      "Reference link is entered by gym staff for ordering context. Fitness360 does not scrape Amazon, compare prices, or guarantee availability. Staff must verify on Amazon before placing an order on behalf of a member.",
+      `Reference link is entered by gym staff for ordering context. ${APP_NAME} does not scrape Amazon, compare prices, or guarantee availability. Staff must verify on Amazon before placing an order on behalf of a member.`,
   };
 }
 
