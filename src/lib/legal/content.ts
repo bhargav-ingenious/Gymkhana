@@ -1,3 +1,4 @@
+import { APP_NAME } from "@/lib/site-config";
 export const LEGAL_LAST_UPDATED = "19 May 2026";
 export const LEGAL_CONTACT_EMAIL = "mailgymkhana@gmail.com";
 
@@ -13,14 +14,14 @@ export const privacySections: LegalSection[] = [
     id: "overview",
     title: "Overview",
     paragraphs: [
-      "Fitness360 (“we”, “us”) is gym management software operated by GymKhana Fitness 360. This Privacy Policy explains how we collect, use, store, and protect personal data when you use our web application as a gym operator, staff member, or when your gym records member information in the system.",
+      `${APP_NAME} (“we”, “us”) is gym management software operated by GymKhana Fitness 360. This Privacy Policy explains how we collect, use, store, and protect personal data when you use our web application as a gym operator, staff member, or when your gym records member information in the system.`,
       "We process data to provide membership, billing, attendance, and communication features. We do not sell personal data.",
     ],
   },
   {
     id: "data-we-collect",
     title: "Data we collect",
-    paragraphs: ["Depending on how your gym uses Fitness360, we may process:"],
+    paragraphs: [`Depending on how your gym uses ${APP_NAME}, we may process:`],
     bullets: [
       "Account data: name, phone number, email, role (admin/staff), login credentials (passwords stored hashed).",
       "Member data: name, contact details, membership plan, payment history, attendance records, optional notes.",
@@ -33,7 +34,7 @@ export const privacySections: LegalSection[] = [
     title: "Legal basis & purpose",
     paragraphs: [
       "We process personal data to perform our contract with the gym (providing the service), for legitimate interests (security, fraud prevention, product improvement), and where required by law.",
-      "Gyms are typically the data controller for their members’ data; Fitness360 acts as a data processor when handling member records on the gym’s instructions.",
+      `Gyms are typically the data controller for their members’ data; ${APP_NAME} acts as a data processor when handling member records on the gym’s instructions.`,
     ],
   },
   {
@@ -89,14 +90,14 @@ export const termsSections: LegalSection[] = [
     id: "acceptance",
     title: "Acceptance of terms",
     paragraphs: [
-      "By accessing or using Fitness360, you agree to these Terms of Service. If you use the service on behalf of a gym, you represent that you have authority to bind that organization.",
+      `By accessing or using ${APP_NAME}, you agree to these Terms of Service. If you use the service on behalf of a gym, you represent that you have authority to bind that organization.`,
     ],
   },
   {
     id: "service",
     title: "The service",
     paragraphs: [
-      "Fitness360 provides tools for member management, payments, attendance, reporting, and optional messaging. Features may change; we strive to provide reasonable notice for material changes.",
+      `${APP_NAME} provides tools for member management, payments, attendance, reporting, and optional messaging. Features may change; we strive to provide reasonable notice for material changes.`,
     ],
   },
   {

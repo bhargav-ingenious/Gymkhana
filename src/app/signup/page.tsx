@@ -3,11 +3,10 @@
 import { signIn } from "next-auth/react";
 import { useSearchParams } from "next/navigation";
 import Link from "next/link";
+import Image from "next/image";
 import { Suspense, useState } from "react";
 import {
-  ArrowLeft,
   CheckCircle2,
-  Dumbbell,
   Eye,
   EyeOff,
   Loader2,
@@ -19,7 +18,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { AuthDivider, OAuthButtons } from "@/components/auth/OAuthButtons";
-import { MARKETING_SITE_URL, MARKETING_SITE_LABEL } from "@/lib/site-config";
+import { APP_NAME, APP_LOGO } from "@/lib/site-config";
 import {
   WHATSAPP_MARKETING_LINE,
   WHATSAPP_TESTIMONIAL_LINE,
@@ -98,45 +97,36 @@ function SignupForm() {
   };
 
   return (
-    <div className="min-h-screen bg-black text-white flex">
+    <div className="min-h-screen bg-background text-foreground flex">
       <div className="flex-1 flex flex-col">
         <div className="fixed inset-0 bg-gradient-to-br from-orange-500/10 via-transparent to-pink-500/10 pointer-events-none" />
         <div className="fixed top-1/4 left-0 w-96 h-96 bg-orange-500/20 rounded-full blur-[150px] pointer-events-none" />
         <div className="fixed bottom-1/4 right-1/4 w-96 h-96 bg-pink-500/15 rounded-full blur-[150px] pointer-events-none" />
 
-        <header className="relative z-10 p-6">
-          <a
-            href={MARKETING_SITE_URL}
-            className="inline-flex items-center gap-2 text-white/60 hover:text-white transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange-500/50 rounded-md"
-          >
-            <ArrowLeft className="h-4 w-4" />
-            <span className="text-sm">Back to {MARKETING_SITE_LABEL}</span>
-          </a>
-        </header>
+
 
         <main className="relative z-10 flex-1 flex items-center justify-center p-6">
           <div className="w-full max-w-md">
             <div className="text-center mb-8">
-              <a href={MARKETING_SITE_URL} className="inline-flex items-center justify-center gap-3 mb-6">
-                <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-gradient-to-br from-orange-500 via-red-500 to-pink-500 shadow-lg shadow-orange-500/30">
-                  <Dumbbell className="h-8 w-8 text-white" />
-                </div>
-              </a>
+              <div className="mb-6 flex flex-col items-center gap-3">
+                <Image src={APP_LOGO} alt={`${APP_NAME} logo`} width={96} height={96} priority className="rounded-2xl" />
+                <p className="text-2xl font-bold">{APP_NAME}</p>
+              </div>
               <h1 className="text-2xl font-bold tracking-tight mb-2">Create your account</h1>
-              <p className="text-white/50">Start managing your gym in minutes</p>
+              <p className="text-muted-foreground">Start managing your gym in minutes</p>
             </div>
 
-            <div className="rounded-2xl border border-white/10 bg-white/[0.03] backdrop-blur-xl p-8">
+            <div className="rounded-2xl border border-border bg-card backdrop-blur-xl p-8">
               <OAuthButtons callbackUrl={callbackUrl} disabled={isLoading} />
               <AuthDivider label="or sign up with email" />
 
               <form onSubmit={handleSubmit} className="space-y-5">
                 <div className="space-y-2">
-                  <Label htmlFor="name" className="text-sm text-white/70">
+                  <Label htmlFor="name" className="text-sm text-muted-foreground">
                     Full name
                   </Label>
                   <div className="relative">
-                    <User className="absolute left-4 top-1/2 -translate-y-1/2 h-4 w-4 text-white/40" />
+                    <User className="absolute left-4 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
                     <Input
                       id="name"
                       name="name"
@@ -144,18 +134,18 @@ function SignupForm() {
                       value={name}
                       onChange={(e) => setName(e.target.value)}
                       required
-                      className="h-12 pl-11 bg-white/5 border-white/10 text-white placeholder:text-white/30 focus-visible:border-orange-500/50 focus-visible:ring-orange-500/30 rounded-xl"
+                      className="h-12 pl-11 bg-background border-border text-foreground placeholder:text-muted-foreground focus-visible:border-orange-500/50 focus-visible:ring-orange-500/30 rounded-xl"
                       placeholder="Your name"
                     />
                   </div>
                 </div>
 
                 <div className="space-y-2">
-                  <Label htmlFor="email" className="text-sm text-white/70">
+                  <Label htmlFor="email" className="text-sm text-muted-foreground">
                     Email
                   </Label>
                   <div className="relative">
-                    <Mail className="absolute left-4 top-1/2 -translate-y-1/2 h-4 w-4 text-white/40" />
+                    <Mail className="absolute left-4 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
                     <Input
                       id="email"
                       type="email"
@@ -164,18 +154,18 @@ function SignupForm() {
                       value={email}
                       onChange={(e) => setEmail(e.target.value)}
                       required
-                      className="h-12 pl-11 bg-white/5 border-white/10 text-white placeholder:text-white/30 focus-visible:border-orange-500/50 focus-visible:ring-orange-500/30 rounded-xl"
+                      className="h-12 pl-11 bg-background border-border text-foreground placeholder:text-muted-foreground focus-visible:border-orange-500/50 focus-visible:ring-orange-500/30 rounded-xl"
                       placeholder="you@example.com"
                     />
                   </div>
                 </div>
 
                 <div className="space-y-2">
-                  <Label htmlFor="password" className="text-sm text-white/70">
+                  <Label htmlFor="password" className="text-sm text-muted-foreground">
                     Password
                   </Label>
                   <div className="relative">
-                    <Lock className="absolute left-4 top-1/2 -translate-y-1/2 h-4 w-4 text-white/40" />
+                    <Lock className="absolute left-4 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
                     <Input
                       id="password"
                       name="password"
@@ -185,13 +175,13 @@ function SignupForm() {
                       onChange={(e) => setPassword(e.target.value)}
                       required
                       minLength={8}
-                      className="h-12 pl-11 pr-11 bg-white/5 border-white/10 text-white placeholder:text-white/30 focus-visible:border-orange-500/50 focus-visible:ring-orange-500/30 rounded-xl"
+                      className="h-12 pl-11 pr-11 bg-background border-border text-foreground placeholder:text-muted-foreground focus-visible:border-orange-500/50 focus-visible:ring-orange-500/30 rounded-xl"
                       placeholder="At least 8 characters"
                     />
                     <button
                       type="button"
                       onClick={() => setShowPassword(!showPassword)}
-                      className="absolute right-4 top-1/2 -translate-y-1/2 text-white/40 hover:text-white/70 transition-colors rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange-500/50"
+                      className="absolute right-4 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-foreground transition-colors rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange-500/50"
                       aria-label={showPassword ? "Hide password" : "Show password"}
                     >
                       {showPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
@@ -200,11 +190,11 @@ function SignupForm() {
                 </div>
 
                 <div className="space-y-2">
-                  <Label htmlFor="confirmPassword" className="text-sm text-white/70">
+                  <Label htmlFor="confirmPassword" className="text-sm text-muted-foreground">
                     Confirm password
                   </Label>
                   <div className="relative">
-                    <Lock className="absolute left-4 top-1/2 -translate-y-1/2 h-4 w-4 text-white/40" />
+                    <Lock className="absolute left-4 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
                     <Input
                       id="confirmPassword"
                       name="confirmPassword"
@@ -214,7 +204,7 @@ function SignupForm() {
                       onChange={(e) => setConfirmPassword(e.target.value)}
                       required
                       minLength={8}
-                      className="h-12 pl-11 bg-white/5 border-white/10 text-white placeholder:text-white/30 focus-visible:border-orange-500/50 focus-visible:ring-orange-500/30 rounded-xl"
+                      className="h-12 pl-11 bg-background border-border text-foreground placeholder:text-muted-foreground focus-visible:border-orange-500/50 focus-visible:ring-orange-500/30 rounded-xl"
                       placeholder="Repeat your password"
                     />
                   </div>
@@ -246,7 +236,7 @@ function SignupForm() {
               </form>
             </div>
 
-            <p className="text-center mt-8 text-sm text-white/50">
+            <p className="text-center mt-8 text-sm text-muted-foreground">
               Already have an account?{" "}
               <Link
                 href={`/login${callbackUrl !== "/dashboard" ? `?callbackUrl=${encodeURIComponent(callbackUrl)}` : ""}`}
@@ -259,13 +249,13 @@ function SignupForm() {
         </main>
 
         <footer className="relative z-10 p-6 text-center space-y-2">
-          <p className="text-xs text-white/40">
+          <p className="text-xs text-muted-foreground">
             By creating an account, you agree to our{" "}
-            <Link href="/terms" className="underline hover:text-white/70">
+            <Link href="/terms" className="underline hover:text-foreground">
               Terms
             </Link>{" "}
             and{" "}
-            <Link href="/privacy" className="underline hover:text-white/70">
+            <Link href="/privacy" className="underline hover:text-foreground">
               Privacy Policy
             </Link>
             .
@@ -315,10 +305,10 @@ export default function SignupPage() {
   return (
     <Suspense
       fallback={
-        <div className="min-h-screen bg-black flex items-center justify-center">
+        <div className="min-h-screen bg-background flex items-center justify-center">
           <div className="flex items-center gap-3">
             <Loader2 className="h-6 w-6 animate-spin text-orange-400" />
-            <span className="text-white/60">Loading...</span>
+            <span className="text-muted-foreground">Loading...</span>
           </div>
         </div>
       }

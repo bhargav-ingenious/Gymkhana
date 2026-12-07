@@ -11,7 +11,6 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import type { AgentProfileId } from "@/domains/agents/profiles";
-import { marketingPath } from "@/lib/site-config";
 
 const fetcher = (url: string) => fetch(url).then((r) => r.json());
 
@@ -56,7 +55,7 @@ export default function AgentWorkspacePage() {
                 ))}
               </div>
               <Button variant="outline" size="sm" asChild>
-                <a href={marketingPath("/developers")}>Developer docs</a>
+                <Link href="/dashboard/settings?tab=agent">Integration settings</Link>
               </Button>
             </div>
           ))}

@@ -1,5 +1,6 @@
 import { test, expect } from "@playwright/test";
 import { loginAsDashboardUser } from "./helpers/auth";
+import { APP_NAME } from "../src/lib/site-config";
 
 test.describe("Dashboard smoke", () => {
   test.describe.configure({ mode: "serial", timeout: 60_000 });
@@ -13,8 +14,8 @@ test.describe("Dashboard smoke", () => {
     await expect(page.getByRole("heading", { name: /^dashboard$/i })).toBeVisible();
   });
 
-  test("shows Fitness360 branding and admin header", async ({ page }) => {
-    await expect(page.getByText(/fitness360/i).first()).toBeVisible();
+  test("shows the configured branding and admin header", async ({ page }) => {
+    await expect(page.getByText(APP_NAME, { exact: true }).first()).toBeVisible();
     await expect(page.getByRole("heading", { name: /welcome,/i })).toBeVisible();
     await expect(page.getByText("Administrator", { exact: true })).toBeVisible();
   });

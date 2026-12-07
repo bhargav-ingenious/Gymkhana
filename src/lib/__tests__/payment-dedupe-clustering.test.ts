@@ -32,23 +32,23 @@ describe("payment-dedupe-clustering", () => {
     expect(clusters.some((c) => c.length === 2)).toBe(true);
   });
 
-  it("merges across 2 IST calendar days when within span", () => {
+  it("merges across the configured 3 IST calendar day span", () => {
     const bucket = [
       row("a", "2026-03-05T00:00:00.000Z", 800, 1000, false),
-      row("b", "2026-03-07T00:00:00.000Z", 799, 2000, false),
+      row("b", "2026-03-08T00:00:00.000Z", 799, 2000, false),
     ];
     const span = BUSINESS_RULES.PAYMENT.DUPLICATE_IST_CALENDAR_DAY_SPAN;
-    expect(span).toBe(2);
+    expect(span).toBe(3);
     const clusters = clusterPaymentDuplicateIndices(bucket, span);
     expect(clusters.some((c) => c.length === 2)).toBe(true);
   });
 
-  it("does not merge when 3+ IST days apart", () => {
+  it("does not merge beyond the configured span", () => {
     const bucket = [
       row("a", "2026-03-05T00:00:00.000Z", 800, 1000, false),
       row("b", "2026-03-09T00:00:00.000Z", 799, 2000, false),
     ];
-    const clusters = clusterPaymentDuplicateIndices(bucket, 2);
+    const clusters = clusterPaymentDuplicateIndices(bucket);
     expect(clusters.every((c) => c.length === 1)).toBe(true);
   });
 

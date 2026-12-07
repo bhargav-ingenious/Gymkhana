@@ -863,20 +863,10 @@ export default function SettingsPage() {
               <CardHeader>
                 <CardTitle>Agent &amp; MCP integrations</CardTitle>
                 <CardDescription>
-                  Available when ENABLE_AGENT_API is enabled for your deployment. Developer
-                  docs and the public playground live on the marketing site.
+                  Available when ENABLE_AGENT_API is enabled for your deployment.
                 </CardDescription>
               </CardHeader>
-              <CardContent>
-                <a
-                  href={process.env.NEXT_PUBLIC_MARKETING_SITE_URL ?? "https://www.gymkhana.fit"}
-                  className="text-sm text-primary underline"
-                  target="_blank"
-                  rel="noreferrer"
-                >
-                  Open developers portal →
-                </a>
-              </CardContent>
+
             </Card>
           )}
         </TabsContent>

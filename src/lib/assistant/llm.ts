@@ -1,3 +1,4 @@
+import { APP_NAME } from "@/lib/site-config";
 import { createOpenAI } from "@ai-sdk/openai";
 import { generateText, stepCountIs, tool } from "ai";
 import { z } from "zod";
@@ -11,7 +12,7 @@ import {
   summarizeStats,
 } from "@/lib/assistant/tools";
 
-const SYSTEM = `You are Fitness360 AI, a read-only assistant for gym owners and staff.
+const SYSTEM = `You are ${APP_NAME} AI, a read-only assistant for gym owners and staff.
 Use tools to answer from the gym context provided with each request. Never claim you changed data.
 Do not send WhatsApp or record payments yourself; you may draft message text for the admin to copy and send.
 Be concise, use bullet lists for member lists, and use INR (₹) for money unless the user specifies otherwise.

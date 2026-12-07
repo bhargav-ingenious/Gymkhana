@@ -1,3 +1,4 @@
+import { APP_NAME } from "@/lib/site-config";
 import { createHash, randomBytes } from "crypto";
 import { NextRequest, NextResponse } from "next/server";
 import { z } from "zod";
@@ -47,7 +48,7 @@ export async function requestPasswordResetHandler(request: NextRequest) {
 
   await sendTransactionalEmail({
     to: user.email ?? (user.contactNumber.includes("@") ? user.contactNumber : undefined),
-    subject: "Reset your Fitness360 password",
+    subject: `Reset your ${APP_NAME} password`,
     text: `Use this link to reset your password (valid 1 hour): ${resetUrl}`,
   }).catch(() => {});
 
