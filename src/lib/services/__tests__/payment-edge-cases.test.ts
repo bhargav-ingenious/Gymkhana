@@ -366,17 +366,22 @@ describe("Payment Edge Cases", () => {
 
       expect(updated!.status).toBe(MemberStatus.ACTIVE);
 
-      // Check audit log for reactivation
-      const auditLog = await prisma.auditLog.findFirst({
-        where: {
-          entityType: "Member",
-          entityId: testMember.id,
-          action: "member_status_changed",
-        },
-        orderBy: { createdAt: "desc" },
-      });
+      // Audit logging completes asynchronously after the payment returns.
+      let auditLog;
+      for (let attempt = 0; attempt < 40; attempt++) {
+        auditLog = await prisma.auditLog.findFirst({
+          where: {
+            entityType: "Member",
+            entityId: testMember.id,
+            action: "member_status_changed",
+          },
+          orderBy: { createdAt: "desc" },
+        });
+        if (auditLog) break;
+        await new Promise((resolve) => setTimeout(resolve, 25));
+      }
 
-      expect(auditLog).toBeDefined();
+      expect(auditLog).toBeTruthy();
       expect(auditLog!.details).toMatchObject({
         previousStatus: "EXPIRED",
         newStatus: "ACTIVE",
