@@ -10,7 +10,6 @@ import { Button } from "@/components/ui/button";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { AuthDivider, OAuthButtons } from "@/components/auth/OAuthButtons";
 import { APP_NAME, APP_LOGO } from "@/lib/site-config";
 import {
   WHATSAPP_MARKETING_LINE,
@@ -94,9 +93,6 @@ function LoginForm() {
 
             {/* Login Card */}
             <div className="rounded-2xl border border-border bg-card backdrop-blur-xl p-8">
-              <OAuthButtons callbackUrl={callbackUrl} disabled={isLoading} />
-              <AuthDivider label="or sign in with email" />
-
               <form onSubmit={handleSubmit} className="space-y-5">
                 {/* Email or phone */}
                 <div className="space-y-2">
