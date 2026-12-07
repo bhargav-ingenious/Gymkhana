@@ -1,3 +1,4 @@
+import { APP_NAME } from "@/lib/site-config";
 /**
  * Fitness360 Validation System
  * Similar to FDK validate for Freshworks apps
@@ -34,7 +35,7 @@ export class AppValidator {
   private results: ValidationResult[] = [];
 
   async validate(): Promise<ValidationReport> {
-    logger.info("\n🔍 Fitness360 Validation Starting...\n");
+    logger.info(`\n🔍 ${APP_NAME} Validation Starting...\n`);
 
     // Run all validations
     await this.validateTypeScript();

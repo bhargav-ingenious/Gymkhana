@@ -10,15 +10,9 @@ function withSecurityHeaders(response: NextResponse): NextResponse {
   return applySecurityHeaders(response);
 }
 
-function marketingSiteBase(): string {
-  return (readEnvVar("NEXT_PUBLIC_MARKETING_SITE_URL") || "http://localhost:3001").replace(
-    /\/$/,
-    "",
-  );
-}
-
-/** Commercial UI moved to `cloud/` — redirect stale bookmarks on the product host. */
-function redirectToMarketingSite(pathname: string): NextResponse | null {
+/** Keep legacy marketing bookmarks inside this deployment. */
+function redirectLegacyMarketingPath(request: NextRequest): NextResponse | null {
+  const { pathname } = request.nextUrl;
   if (
     pathname === "/developers" ||
     pathname.startsWith("/developers/") ||
@@ -28,7 +22,7 @@ function redirectToMarketingSite(pathname: string): NextResponse | null {
     pathname.startsWith("/opensource/")
   ) {
     return withSecurityHeaders(
-      NextResponse.redirect(`${marketingSiteBase()}${pathname}`),
+      NextResponse.redirect(new URL("/login", request.url)),
     );
   }
   return null;
@@ -47,7 +41,7 @@ function isFeatureRouteDisabled(pathname: string): boolean {
 export async function middleware(request: NextRequest) {
   const { pathname } = request.nextUrl;
 
-  const marketingRedirect = redirectToMarketingSite(pathname);
+  const marketingRedirect = redirectLegacyMarketingPath(request);
   if (marketingRedirect) {
     return marketingRedirect;
   }

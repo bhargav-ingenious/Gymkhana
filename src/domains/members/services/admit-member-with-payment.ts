@@ -1,3 +1,4 @@
+import { APP_NAME } from "@/lib/site-config";
 import { prisma } from "@/lib/prisma";
 import { MemberStatus } from "@prisma/client";
 import { getNextMemberId } from "@/lib/member-protection";
@@ -102,7 +103,7 @@ export async function admitMemberWithPayment(
   if (isPersonalTrainer) paymentNotes.push("Personal Trainer (PT)");
   if (friendsFamilyDiscount) paymentNotes.push("Friends & Family Discount");
   if (monthlyRate) paymentNotes.push(`Monthly Rate: ₹${monthlyRate}`);
-  if (studentOrGymfloPlan) paymentNotes.push("Student / Fitness360 Plan (2 people)");
+  if (studentOrGymfloPlan) paymentNotes.push(`Student / ${APP_NAME} Plan (2 people)`);
   if (specialOccasion) paymentNotes.push(`Special Offer: ${specialOccasion}`);
   if (admissionAmount > 0) paymentNotes.push(`Admission Fee: ₹${admissionAmount}`);
   if (ptAmount > 0) paymentNotes.push(`PT Fee: ₹${ptAmount}`);

@@ -104,9 +104,9 @@ describe("Payment Edge Cases", () => {
       ).rejects.toThrow(BusinessRuleViolation);
     });
 
-    test("allows payment outside 2-day window", async () => {
+    test("allows payment outside the 3-day window", async () => {
       const day0 = toDateOnlyIST(new Date());
-      const day3 = addDaysIST(day0, 3);
+      const day4 = addDaysIST(day0, 4);
 
       // Day 0: First payment
       await createPayment({
@@ -119,13 +119,13 @@ describe("Payment Edge Cases", () => {
         userId: testUser.id,
       });
 
-      // Day 3: Not duplicate (outside window)
+      // Day 4 is outside the configured duplicate window.
       const payment2 = await createPayment({
         memberId: testMember.id,
         gymId: testMember.gymId,
         amount: 700,
         paymentMethod: PaymentMethod.UPI,
-        paymentDate: day3,
+        paymentDate: day4,
         planId: "monthly",
         userId: testUser.id,
       });
@@ -162,7 +162,7 @@ describe("Payment Edge Cases", () => {
       expect(payment2.isDuplicate).toBe(false);
     });
 
-    test("detects duplicate at ₹5 threshold boundary", async () => {
+    test("detects duplicate at the ₹2 threshold boundary", async () => {
       const today = toDateOnlyIST(new Date());
 
       await createPayment({
@@ -175,12 +175,12 @@ describe("Payment Edge Cases", () => {
         userId: testUser.id,
       });
 
-      // ₹705 = duplicate (within ₹5)
+      // ₹702 is within the configured duplicate threshold.
       await expect(
         createPayment({
           memberId: testMember.id,
           gymId: testMember.gymId,
-          amount: 705,
+          amount: 702,
           paymentMethod: PaymentMethod.UPI,
           paymentDate: today,
           planId: "monthly",
@@ -188,11 +188,11 @@ describe("Payment Edge Cases", () => {
         })
       ).rejects.toThrow(BusinessRuleViolation);
 
-      // ₹706 = not duplicate (outside ₹5)
+      // ₹703 is outside the threshold and the rejected payment was not persisted.
       const payment = await createPayment({
         memberId: testMember.id,
         gymId: testMember.gymId,
-        amount: 706,
+        amount: 703,
         paymentMethod: PaymentMethod.UPI,
         paymentDate: today,
         planId: "monthly",
@@ -206,39 +206,40 @@ describe("Payment Edge Cases", () => {
 
   describe("Membership Extension", () => {
     test("extends from current end date when active", async () => {
-      const april1 = new Date("2026-04-01");
-      const april10 = new Date("2026-04-10");
-      const april15 = new Date("2026-04-15");
-      const april16 = new Date("2026-04-16");
-      const may15 = new Date("2026-05-15");
+      const paymentDate = toDateOnlyIST(new Date());
+      const membershipStart = addDaysIST(paymentDate, -9);
+      const currentEnd = addDaysIST(paymentDate, 5);
+      const expectedStart = addDaysIST(currentEnd, 1);
+      const expectedEnd = addDaysIST(expectedStart, 29);
 
-      // Create membership ending April 15
+      // Keep the existing membership active regardless of when the suite runs.
       await prisma.membership.create({
         data: {
           memberId: testMember.id,
         gymId: testMember.gymId,
           planId: "monthly",
-          startDate: april1,
-          endDate: april15,
+          startDate: membershipStart,
+          endDate: currentEnd,
           amount: 700,
         },
       });
 
-      // Pay on April 10 (5 days early)
+      // Renew five days before the existing period ends.
       const result = await createPayment({
+        duration: "1 Month",
         memberId: testMember.id,
         gymId: testMember.gymId,
         amount: 700,
         paymentMethod: PaymentMethod.UPI,
-        paymentDate: april10,
+        paymentDate,
         planId: "monthly",
         userId: testUser.id,
       });
 
-      // Should extend from April 16 (not lose 5 days)
+      // Renewal preserves the remaining days and adds a full monthly period.
       expect(result.membership).toBeDefined();
-      expect(result.membership!.startDate.toISOString()).toBe(april16.toISOString());
-      expect(result.membership!.endDate.toISOString()).toBe(may15.toISOString());
+      expect(result.membership!.startDate.toISOString()).toBe(expectedStart.toISOString());
+      expect(result.membership!.endDate.toISOString()).toBe(expectedEnd.toISOString());
       expect(result.wasExtended).toBe(true);
     });
 
@@ -262,6 +263,7 @@ describe("Payment Edge Cases", () => {
 
       // Pay on April 10
       const result = await createPayment({
+        duration: "1 Month",
         memberId: testMember.id,
         gymId: testMember.gymId,
         amount: 700,
@@ -298,6 +300,7 @@ describe("Payment Edge Cases", () => {
 
       // Pay today
       const result = await createPayment({
+        duration: "1 Month",
         memberId: testMember.id,
         gymId: testMember.gymId,
         amount: 700,
@@ -363,17 +366,22 @@ describe("Payment Edge Cases", () => {
 
       expect(updated!.status).toBe(MemberStatus.ACTIVE);
 
-      // Check audit log for reactivation
-      const auditLog = await prisma.auditLog.findFirst({
-        where: {
-          entityType: "Member",
-          entityId: testMember.id,
-          action: "member_status_changed",
-        },
-        orderBy: { createdAt: "desc" },
-      });
+      // Audit logging completes asynchronously after the payment returns.
+      let auditLog;
+      for (let attempt = 0; attempt < 40; attempt++) {
+        auditLog = await prisma.auditLog.findFirst({
+          where: {
+            entityType: "Member",
+            entityId: testMember.id,
+            action: "member_status_changed",
+          },
+          orderBy: { createdAt: "desc" },
+        });
+        if (auditLog) break;
+        await new Promise((resolve) => setTimeout(resolve, 25));
+      }
 
-      expect(auditLog).toBeDefined();
+      expect(auditLog).toBeTruthy();
       expect(auditLog!.details).toMatchObject({
         previousStatus: "EXPIRED",
         newStatus: "ACTIVE",

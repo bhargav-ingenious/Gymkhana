@@ -1,5 +1,8 @@
 "use client";
 
+import { APP_NAME } from "@/lib/site-config";
+
+
 import { useCallback, useEffect, useState } from "react";
 import {
   Bot,
@@ -471,7 +474,7 @@ export function AgentMcpIntegrations() {
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img
                     src={connect.qrImageUrl}
-                    alt="QR code to Fitness360 AI setup"
+                    alt={`QR code to ${APP_NAME} AI setup`}
                     width={220}
                     height={220}
                     className="rounded-md border bg-white"

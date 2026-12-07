@@ -1,3 +1,4 @@
+import { APP_NAME } from "@/lib/site-config";
 import { NextResponse } from "next/server";
 import { auth } from "@/lib/auth";
 import {
@@ -88,7 +89,7 @@ export async function handleAssistantChat(request: Request): Promise<NextRespons
         reply: fallback.text,
         mode: fallback.mode,
         keySource: "none",
-        hint: "Configure FITNESS360_AI_API_KEY on the server or add your Groq key in Fitness360 AI settings.",
+        hint: `Configure FITNESS360_AI_API_KEY on the server or add your Groq key in ${APP_NAME} AI settings.`,
       } satisfies AssistantChatResponse);
     }
 
@@ -100,7 +101,7 @@ export async function handleAssistantChat(request: Request): Promise<NextRespons
       keySource: source,
     } satisfies AssistantChatResponse);
   } catch (err) {
-    const message = err instanceof Error ? err.message : "Fitness360 AI request failed";
+    const message = err instanceof Error ? err.message : `${APP_NAME} AI request failed`;
     const safe = message.replace(/gsk_[a-zA-Z0-9]+/g, "[redacted]");
     console.error("[assistant]", { ip, source, error: safe });
 

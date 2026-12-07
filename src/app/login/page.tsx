@@ -3,14 +3,14 @@
 import { signIn } from "next-auth/react";
 import { useSearchParams } from "next/navigation";
 import Link from "next/link";
+import Image from "next/image";
 import { Suspense, useState } from "react";
-import { Eye, EyeOff, Loader2, Lock, Mail, Dumbbell, ArrowLeft, CheckCircle2 } from "lucide-react";
+import { Eye, EyeOff, Loader2, Lock, Mail, CheckCircle2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { AuthDivider, OAuthButtons } from "@/components/auth/OAuthButtons";
-import { MARKETING_SITE_URL, MARKETING_SITE_LABEL } from "@/lib/site-config";
+import { APP_NAME, APP_LOGO } from "@/lib/site-config";
 import {
   WHATSAPP_MARKETING_LINE,
   WHATSAPP_TESTIMONIAL_LINE,
@@ -19,7 +19,7 @@ import {
 function getSafeCallbackUrl(url: string | null): string {
   const defaultUrl = "/dashboard";
   if (!url) return defaultUrl;
-  
+
   if (
     url.startsWith("/") &&
     !url.startsWith("//") &&
@@ -28,7 +28,7 @@ function getSafeCallbackUrl(url: string | null): string {
   ) {
     return url;
   }
-  
+
   return defaultUrl;
 }
 
@@ -70,7 +70,7 @@ function LoginForm() {
   };
 
   return (
-    <div className="min-h-screen bg-black text-white flex">
+    <div className="min-h-screen bg-background text-foreground flex">
       {/* Left Side - Form */}
       <div className="flex-1 flex flex-col">
         {/* Background Effects */}
@@ -78,44 +78,29 @@ function LoginForm() {
         <div className="fixed top-1/4 left-0 w-96 h-96 bg-orange-500/20 rounded-full blur-[150px] pointer-events-none" />
         <div className="fixed bottom-1/4 right-1/4 w-96 h-96 bg-pink-500/15 rounded-full blur-[150px] pointer-events-none" />
 
-        {/* Header */}
-        <header className="relative z-10 p-6">
-          <a
-            href={MARKETING_SITE_URL}
-            className="inline-flex items-center gap-2 text-white/60 hover:text-white transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange-500/50 rounded-md"
-          >
-            <ArrowLeft className="h-4 w-4" />
-            <span className="text-sm">Back to {MARKETING_SITE_LABEL}</span>
-          </a>
-        </header>
-
         {/* Main Content */}
         <main className="relative z-10 flex-1 flex items-center justify-center p-6">
           <div className="w-full max-w-md">
             {/* Logo & Title */}
             <div className="text-center mb-8">
-              <a href={MARKETING_SITE_URL} className="inline-flex items-center justify-center gap-3 mb-6">
-                <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-gradient-to-br from-orange-500 via-red-500 to-pink-500 shadow-lg shadow-orange-500/30">
-                  <Dumbbell className="h-8 w-8 text-white" />
-                </div>
-              </a>
+              <div className="mb-6 flex flex-col items-center gap-3">
+                <Image src={APP_LOGO} alt={`${APP_NAME} logo`} width={96} height={96} priority className="rounded-2xl" />
+                <p className="text-2xl font-bold">{APP_NAME}</p>
+              </div>
               <h1 className="text-2xl font-bold tracking-tight mb-2">Welcome back</h1>
-              <p className="text-white/50">Sign in to your Fitness360 account</p>
+              <p className="text-muted-foreground">Sign in to your {APP_NAME} account</p>
             </div>
 
             {/* Login Card */}
-            <div className="rounded-2xl border border-white/10 bg-white/[0.03] backdrop-blur-xl p-8">
-              <OAuthButtons callbackUrl={callbackUrl} disabled={isLoading} />
-              <AuthDivider label="or sign in with email" />
-
+            <div className="rounded-2xl border border-border bg-card backdrop-blur-xl p-8">
               <form onSubmit={handleSubmit} className="space-y-5">
                 {/* Email or phone */}
                 <div className="space-y-2">
-                  <Label htmlFor="contactNumber" className="text-sm text-white/70">
+                  <Label htmlFor="contactNumber" className="text-sm text-muted-foreground">
                     Email or phone
                   </Label>
                   <div className="relative">
-                    <Mail className="absolute left-4 top-1/2 -translate-y-1/2 h-4 w-4 text-white/40" />
+                    <Mail className="absolute left-4 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
                     <Input
                       id="contactNumber"
                       type="text"
@@ -126,7 +111,7 @@ function LoginForm() {
                       required
                       aria-required
                       aria-invalid={error ? true : undefined}
-                      className="h-12 pl-11 bg-white/5 border-white/10 text-white placeholder:text-white/30 focus-visible:border-orange-500/50 focus-visible:ring-orange-500/30 rounded-xl"
+                      className="h-12 pl-11 bg-background border-border text-foreground placeholder:text-muted-foreground focus-visible:border-orange-500/50 focus-visible:ring-orange-500/30 rounded-xl"
                       placeholder="you@example.com or phone number"
                       aria-describedby={error ? "login-error" : undefined}
                     />
@@ -136,7 +121,7 @@ function LoginForm() {
                 {/* Password Field */}
                 <div className="space-y-2">
                   <div className="flex items-center justify-between">
-                    <Label htmlFor="password" className="text-sm text-white/70">
+                    <Label htmlFor="password" className="text-sm text-muted-foreground">
                       Password
                     </Label>
                     <Link 
@@ -147,7 +132,7 @@ function LoginForm() {
                     </Link>
                   </div>
                   <div className="relative">
-                    <Lock className="absolute left-4 top-1/2 -translate-y-1/2 h-4 w-4 text-white/40" />
+                    <Lock className="absolute left-4 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
                     <Input
                       id="password"
                       name="password"
@@ -158,14 +143,14 @@ function LoginForm() {
                       required
                       aria-required
                       aria-invalid={error ? true : undefined}
-                      className="h-12 pl-11 pr-11 bg-white/5 border-white/10 text-white placeholder:text-white/30 focus-visible:border-orange-500/50 focus-visible:ring-orange-500/30 rounded-xl"
+                      className="h-12 pl-11 pr-11 bg-background border-border text-white placeholder:text-muted-foreground focus-visible:border-orange-500/50 focus-visible:ring-orange-500/30 rounded-xl"
                       placeholder="Enter your password"
                       aria-describedby={error ? "login-error" : undefined}
                     />
                     <button
                       type="button"
                       onClick={() => setShowPassword(!showPassword)}
-                      className="absolute right-4 top-1/2 -translate-y-1/2 text-white/40 hover:text-white/70 transition-colors rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange-500/50"
+                      className="absolute right-4 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-foreground transition-colors rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange-500/50"
                       aria-label={showPassword ? "Hide password" : "Show password"}
                     >
                       {showPassword ? (
@@ -183,14 +168,14 @@ function LoginForm() {
                     id="remember"
                     checked={rememberMe}
                     onCheckedChange={(v) => setRememberMe(v === true)}
-                    className="border-white/30 bg-white/5 data-[state=checked]:bg-orange-500 data-[state=checked]:border-orange-500 data-[state=checked]:text-white"
+                    className="border-border bg-background data-[state=checked]:bg-orange-500 data-[state=checked]:border-orange-500 data-[state=checked]:text-white"
                     aria-describedby="remember-hint"
                   />
                   <div className="grid gap-0.5 leading-none">
-                    <Label htmlFor="remember" className="text-sm text-white/60 cursor-pointer">
+                    <Label htmlFor="remember" className="text-sm text-muted-foreground cursor-pointer">
                       Remember me for 30 days
                     </Label>
-                    <p id="remember-hint" className="text-xs text-white/35">
+                    <p id="remember-hint" className="text-xs text-muted-foreground">
                       When off, your session expires sooner on this device.
                     </p>
                   </div>
@@ -226,7 +211,7 @@ function LoginForm() {
             </div>
 
             {/* Sign Up Link */}
-            <p className="text-center mt-8 text-sm text-white/50">
+            <p className="text-center mt-8 text-sm text-muted-foreground">
               Don&apos;t have an account?{" "}
               <Link href="/signup" className="text-orange-400 hover:text-orange-300 font-medium transition-colors">
                 Sign up free
@@ -237,19 +222,19 @@ function LoginForm() {
 
         {/* Footer */}
         <footer className="relative z-10 p-6 text-center space-y-2">
-          <p className="text-xs text-white/40">
+          <p className="text-xs text-muted-foreground">
             By signing in, you agree to our{" "}
-            <Link href="/terms" className="underline hover:text-white/70">
+            <Link href="/terms" className="underline hover:text-foreground">
               Terms
             </Link>{" "}
             and{" "}
-            <Link href="/privacy" className="underline hover:text-white/70">
+            <Link href="/privacy" className="underline hover:text-foreground">
               Privacy Policy
             </Link>
             .
           </p>
-          <p className="text-xs text-white/30">
-            © 2026 GymKhana Fitness 360. All rights reserved.
+          <p className="text-xs text-muted-foreground">
+            © {new Date().getFullYear()} {APP_NAME}.
           </p>
         </footer>
       </div>
@@ -258,16 +243,16 @@ function LoginForm() {
       <div className="hidden lg:flex lg:w-1/2 relative overflow-hidden">
         <div className="absolute inset-0 bg-gradient-to-br from-orange-600 via-red-500 to-pink-600" />
         <div className="absolute inset-0 bg-[linear-gradient(to_right,rgba(0,0,0,0.1)_1px,transparent_1px),linear-gradient(to_bottom,rgba(0,0,0,0.1)_1px,transparent_1px)] bg-[size:40px_40px]" />
-        
+
         <div className="relative z-10 flex flex-col items-center justify-center p-12 text-center">
           <div className="max-w-md">
             <h2 className="text-3xl font-bold text-white mb-4">
               Manage Your Gym Like a Pro
             </h2>
             <p className="text-white/80 mb-8">
-              Join 500+ fitness centers across India using Fitness360 to save time, increase revenue, and deliver better member experiences.
+              Use {APP_NAME} to manage members, track payments, and keep your gym running smoothly.
             </p>
-            
+
             {/* Features List */}
             <div className="space-y-4 text-left">
               {[
@@ -285,20 +270,12 @@ function LoginForm() {
               ))}
             </div>
 
-            {/* Testimonial */}
+            {/* Product note */}
             <div className="mt-12 p-6 rounded-2xl bg-black/20 backdrop-blur-sm border border-white/10 text-left">
               <p className="text-white/90 italic mb-4">
                 &ldquo;{WHATSAPP_TESTIMONIAL_LINE}&rdquo;
               </p>
-              <div className="flex items-center gap-3">
-                <div className="w-10 h-10 rounded-full bg-white/20 flex items-center justify-center text-white font-bold">
-                  R
-                </div>
-                <div>
-                  <div className="font-medium text-white">Rajesh Sharma</div>
-                  <div className="text-sm text-white/60">FitZone Gym, Mumbai</div>
-                </div>
-              </div>
+
             </div>
           </div>
         </div>
@@ -310,7 +287,7 @@ function LoginForm() {
 export default function LoginPage() {
   return (
     <Suspense fallback={
-      <div className="min-h-screen bg-black flex items-center justify-center">
+      <div className="min-h-screen bg-background flex items-center justify-center">
         <div className="flex items-center gap-3">
           <Loader2 className="h-6 w-6 animate-spin text-orange-400" />
           <span className="text-white/60">Loading...</span>

@@ -1,14 +1,15 @@
 import { test, expect } from "@playwright/test";
+import { APP_NAME, APP_TITLE } from "../src/lib/site-config";
 
 test.describe("Login page smoke", () => {
   test.beforeEach(async ({ page }) => {
     await page.goto("/login", { waitUntil: "domcontentloaded" });
   });
 
-  test("shows Fitness360 sign-in shell", async ({ page }) => {
-    await expect(page).toHaveTitle(/Fitness360/i);
+  test("shows the configured sign-in branding", async ({ page }) => {
+    await expect(page).toHaveTitle(APP_TITLE);
     await expect(page.getByRole("heading", { name: /welcome back/i })).toBeVisible();
-    await expect(page.getByText(/sign in to your fitness360 account/i)).toBeVisible();
+    await expect(page.getByText(`Sign in to your ${APP_NAME} account`, { exact: true })).toBeVisible();
   });
 
   test("shows email or phone and password fields", async ({ page }) => {
