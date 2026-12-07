@@ -1,3 +1,4 @@
+import { BusinessRuleViolation } from "@/lib/crud-business-validation";
 /**
  * PAYMENT WORKFLOW INTEGRATION TESTS
  * 
@@ -85,7 +86,7 @@ describe("Payment Workflow Integration", () => {
         where: { memberId: admission.member.id },
       });
       expect(membership).toBeDefined();
-      expect(membership!.amount).toBe(admission.payment.amount);
+      expect(membership!.amount.toString()).toBe(admission.payment.amount.toString());
 
       // Cleanup
       await prisma.payment.deleteMany({ where: { memberId: admission.member.id } });
@@ -156,12 +157,13 @@ describe("Payment Workflow Integration", () => {
       
       // Create initial admission
       const admission = await createAdmission({
+        duration: "1 Month",
         gymId: DEFAULT_DEMO_GYM_ID,
         name: "Renewal Test Member",
         phone,
         amount: 800,
         paymentMethod: PaymentMethod.UPI,
-        paymentDate: new Date("2026-04-01"),
+        paymentDate: addDaysIST(toDateOnlyIST(new Date()), -20),
         userId: testUser.id,
       });
 
@@ -179,6 +181,7 @@ describe("Payment Workflow Integration", () => {
       // Make renewal payment 10 days before expiry
       const renewalDate = addDaysIST(initialEndDate, -10);
       const renewal = await createPayment({
+        duration: "1 Month",
         gymId: DEFAULT_DEMO_GYM_ID,
         memberId,
         amount: 800,
@@ -262,57 +265,59 @@ describe("Payment Workflow Integration", () => {
       await prisma.member.delete({ where: { id: member.id } });
     });
 
-    test("handles multiple rapid renewals", async () => {
+    test("rejects duplicate rapid renewals without adding memberships", async () => {
       const phone = `9${Math.random().toString().slice(2, 11)}`;
       
       // Create initial admission
       const admission = await createAdmission({
+        duration: "1 Month",
         gymId: DEFAULT_DEMO_GYM_ID,
         name: "Multiple Renewals Test",
         phone,
         amount: 800,
         paymentMethod: PaymentMethod.UPI,
-        paymentDate: new Date("2026-04-01"),
+        paymentDate: addDaysIST(toDateOnlyIST(new Date()), -9),
         userId: testUser.id,
       });
 
       const memberId = admission.member.id;
 
-      // Make 3 rapid renewals
+      // Only the first renewal may persist; repeated same-day payments are duplicates.
       const renewal1 = await createPayment({
+        duration: "1 Month",
         gymId: DEFAULT_DEMO_GYM_ID,
         memberId,
         amount: 800,
         paymentMethod: PaymentMethod.UPI,
-        paymentDate: new Date("2026-04-05"),
+        paymentDate: addDaysIST(toDateOnlyIST(new Date()), -5),
         planId: "monthly",
         userId: testUser.id,
       });
 
-      const renewal2 = await createPayment({
+      await expect(createPayment({
+        duration: "1 Month",
         gymId: DEFAULT_DEMO_GYM_ID,
         memberId,
         amount: 800,
         paymentMethod: PaymentMethod.UPI,
-        paymentDate: new Date("2026-04-05"),
+        paymentDate: addDaysIST(toDateOnlyIST(new Date()), -5),
         planId: "monthly",
         userId: testUser.id,
-      });
+      })).rejects.toThrow(BusinessRuleViolation);
 
-      const renewal3 = await createPayment({
+      await expect(createPayment({
+        duration: "1 Month",
         gymId: DEFAULT_DEMO_GYM_ID,
         memberId,
         amount: 800,
         paymentMethod: PaymentMethod.UPI,
-        paymentDate: new Date("2026-04-05"),
+        paymentDate: addDaysIST(toDateOnlyIST(new Date()), -5),
         planId: "monthly",
         userId: testUser.id,
-      });
+      })).rejects.toThrow(BusinessRuleViolation);
 
-      // All should extend sequentially
+      // The successful renewal extends the active membership.
       expect(renewal1.wasExtended).toBe(true);
-      expect(renewal2.wasExtended).toBe(true);
-      expect(renewal3.wasExtended).toBe(true);
 
       // Verify all memberships created
       const memberships = await prisma.membership.findMany({
@@ -320,7 +325,7 @@ describe("Payment Workflow Integration", () => {
         orderBy: { startDate: "asc" },
       });
 
-      expect(memberships.length).toBeGreaterThanOrEqual(4); // Initial + 3 renewals
+      expect(memberships).toHaveLength(2); // Initial admission plus one successful renewal
 
       // Each should start where previous ended
       for (let i = 1; i < memberships.length; i++) {
